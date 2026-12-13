@@ -1,0 +1,151 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-anton), Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+  --font-spotify: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+
+  --color-pitch: #000000;
+  --color-pitch-surface: #121212;
+  --color-pitch-card: #181818;
+  --color-electric: #1db954;
+  --color-electric-bright: #11d464;
+}
+
+:root {
+  color-scheme: dark;
+  --g: #1db954;
+  --g-neon: #11d464;
+  --k: #000000;
+  --w: #ffffff;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #000000;
+  color: #ffffff;
+  overflow-x: clip;
+}
+
+body {
+  background-color: #000000;
+  color: #ffffff;
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Signature matchday-poster display typography */
+.font-poster {
+  font-family: var(--font-display);
+  font-weight: 400;
+  text-transform: uppercase;
+  line-height: 0.98;
+  letter-spacing: 0.01em;
+}
+
+/* Spotify-style geometric circular lowercase wordmark */
+.font-spotify {
+  font-family: var(--font-spotify);
+  letter-spacing: -0.045em;
+  line-height: 1;
+}
+
+/* Neo-brutalist tactile poster button */
+.poster-btn {
+  border: 3px solid #000000;
+  box-shadow: 4px 4px 0 #000000;
+  transition: transform 140ms ease, box-shadow 140ms ease, background-color 140ms ease, color 140ms ease;
+}
+
+.poster-btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0 #000000;
+}
+
+.poster-btn:active {
+  transform: translate(4px, 4px);
+  box-shadow: none;
+}
+
+.poster-btn-light {
+  border: 3px solid #1db954;
+  box-shadow: 4px 4px 0 #1db954;
+  transition: transform 140ms ease, box-shadow 140ms ease;
+}
+
+.poster-btn-light:active {
+  transform: translate(4px, 4px);
+  box-shadow: none;
+}
+
+/* Sports ticker marquee */
+@keyframes playify-ticker {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-ticker {
+  display: inline-flex;
+  white-space: nowrap;
+  will-change: transform;
+  animation: playify-ticker 16s linear infinite;
+}
+
+.animate-ticker:hover {
+  animation-play-state: paused;
+}
+
+/* Skeleton shimmer */
+@keyframes skeleton-shimmer {
+  0% {
+    transform: translate3d(-100%, 0, 0);
+  }
+  100% {
+    transform: translate3d(100%, 0, 0);
+  }
+}
+
+.skeleton-shimmer {
+  position: relative;
+  overflow: hidden;
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+.skeleton-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translate3d(-100%, 0, 0);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(29, 185, 84, 0.16) 45%,
+    rgba(255, 255, 255, 0.16) 50%,
+    rgba(29, 185, 84, 0.16) 55%,
+    transparent 100%
+  );
+  animation: skeleton-shimmer 1.4s ease-in-out infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-ticker {
+    animation: none !important;
+  }
+
+  .skeleton-shimmer::after {
+    animation: none !important;
+    opacity: 0.45;
+    transform: none;
+  }
+}
