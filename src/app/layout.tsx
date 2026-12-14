@@ -66,7 +66,7 @@ const poppins = localFont({
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://playify.in'),
-  title: 'Playify by Core2Web — Game on hai!',
+  title: 'Playify by Core2Web',
   description:
     'Venue book karo, squad bulao, khel shuru. Static showcase of Playify for players and Playify Partner for venue owners.',
   icons: {
