@@ -1,7 +1,11 @@
 import React from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { PlayifyOnlyMark } from '@/components/brand/PlayifyLogo';
-import { ColoredInstagramIcon, ColoredYouTubeIcon } from '@/components/brand/SocialIcons';
+import {
+  ColoredInstagramIcon,
+  ColoredLinkedInIcon,
+  ColoredYouTubeIcon,
+} from '@/components/brand/SocialIcons';
 import { withBasePath } from '@/lib/paths';
 
 export function SiteFooter() {
@@ -12,6 +16,8 @@ export function SiteFooter() {
       dotColor: 'bg-[#1DB954]',
       instagramUrl: 'https://www.instagram.com/playify.in',
       youtubeUrl: 'https://youtube.com/@playify-official?si=V410zxejjGRt6DRp',
+      linkedinUrl: 'https://www.linkedin.com/company/yugora-ventures-technologies',
+      linkedinLabel: 'Yugora LinkedIn',
     },
     {
       brand: 'Core2Web',
@@ -19,6 +25,8 @@ export function SiteFooter() {
       dotColor: 'bg-[#3BA8FF]',
       instagramUrl: 'https://www.instagram.com/core2web',
       youtubeUrl: 'https://youtube.com/@core2web?si=JaPdrMBmeYBTY8z-',
+      linkedinUrl: 'https://www.linkedin.com/company/core2webpune',
+      linkedinLabel: 'Core2Web LinkedIn',
     },
   ];
 
@@ -60,7 +68,7 @@ export function SiteFooter() {
                     )}
                   </div>
 
-                  <div className="flex items-center gap-3.5">
+                  <div className="flex items-center gap-3 sm:gap-3.5">
                     <a
                       href={channel.instagramUrl}
                       target="_blank"
@@ -80,6 +88,16 @@ export function SiteFooter() {
                       className="group inline-flex h-8 w-8 items-center justify-center transition-transform duration-200 hover:scale-110 focus-visible:scale-110"
                     >
                       <ColoredYouTubeIcon className="h-[22px] w-[22px]" greyUntilHover />
+                    </a>
+                    <a
+                      href={channel.linkedinUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={channel.linkedinLabel}
+                      title={channel.linkedinLabel}
+                      className="group inline-flex h-8 w-8 items-center justify-center transition-transform duration-200 hover:scale-110 focus-visible:scale-110"
+                    >
+                      <ColoredLinkedInIcon className="h-[22px] w-[22px]" greyUntilHover />
                     </a>
                   </div>
                 </div>

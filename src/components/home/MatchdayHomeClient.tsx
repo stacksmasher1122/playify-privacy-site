@@ -19,8 +19,12 @@ import {
   Users,
   Zap,
 } from 'lucide-react';
-import { BrandLockup } from '@/components/brand/PlayifyLogo';
-import { ColoredInstagramIcon, ColoredYouTubeIcon } from '@/components/brand/SocialIcons';
+import { BrandLockup, CollabWordmark } from '@/components/brand/PlayifyLogo';
+import {
+  ColoredInstagramIcon,
+  ColoredLinkedInIcon,
+  ColoredYouTubeIcon,
+} from '@/components/brand/SocialIcons';
 import { HeroDotMatrix } from '@/components/home/HeroDotMatrix';
 import { Reveal, SportsTicker } from '@/components/motion/MotionPrimitives';
 import { SAMPLE_SLOTS_INITIAL } from '@/data/playifyData';
@@ -171,19 +175,25 @@ export function MatchdayHomeClient() {
     <>
       {/* TOP BAR — Non-sticky: seen ONLY at the very top, vanishes naturally on scroll down */}
       <div className="border-b border-white/10 bg-black">
-        <div className="flex w-full items-center justify-between gap-4 px-4 py-2.5 sm:px-6 lg:px-8">
-          <BrandLockup />
+        <div className="grid w-full grid-cols-[1fr_auto_1fr] items-center gap-2 px-3 py-2.5 sm:px-6 lg:px-8">
+          <div className="justify-self-start">
+            <BrandLockup />
+          </div>
 
-          <div className="flex items-center gap-3">
+          <div className="justify-self-center text-center">
+            <CollabWordmark />
+          </div>
+
+          <div className="flex items-center justify-self-end gap-1.5 sm:gap-3">
             <a
               href="https://www.instagram.com/playify.in"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Playify Instagram"
               title="Playify Instagram"
-              className="group inline-flex h-8 w-8 items-center justify-center transition-transform duration-200 hover:scale-110 focus-visible:scale-110"
+              className="group inline-flex h-7 w-7 items-center justify-center transition-transform duration-200 hover:scale-110 focus-visible:scale-110 sm:h-8 sm:w-8"
             >
-              <ColoredInstagramIcon className="h-[22px] w-[22px]" greyUntilHover />
+              <ColoredInstagramIcon className="h-[19px] w-[19px] sm:h-[22px] sm:w-[22px]" greyUntilHover />
             </a>
             <a
               href="https://youtube.com/@playify-official?si=V410zxejjGRt6DRp"
@@ -191,9 +201,19 @@ export function MatchdayHomeClient() {
               rel="noopener noreferrer"
               aria-label="Playify YouTube"
               title="Playify YouTube"
-              className="group inline-flex h-8 w-8 items-center justify-center transition-transform duration-200 hover:scale-110 focus-visible:scale-110"
+              className="group inline-flex h-7 w-7 items-center justify-center transition-transform duration-200 hover:scale-110 focus-visible:scale-110 sm:h-8 sm:w-8"
             >
-              <ColoredYouTubeIcon className="h-[22px] w-[22px]" greyUntilHover />
+              <ColoredYouTubeIcon className="h-[19px] w-[19px] sm:h-[22px] sm:w-[22px]" greyUntilHover />
+            </a>
+            <a
+              href="https://www.linkedin.com/company/yugora-ventures-technologies"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Yugora LinkedIn"
+              title="Yugora LinkedIn"
+              className="group inline-flex h-7 w-7 items-center justify-center transition-transform duration-200 hover:scale-110 focus-visible:scale-110 sm:h-8 sm:w-8"
+            >
+              <ColoredLinkedInIcon className="h-[19px] w-[19px] sm:h-[22px] sm:w-[22px]" greyUntilHover />
             </a>
           </div>
         </div>
