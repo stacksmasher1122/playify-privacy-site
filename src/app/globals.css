@@ -48,8 +48,8 @@ body {
 /* Spotify-style geometric circular lowercase wordmark */
 .font-spotify {
   font-family: var(--font-spotify);
-  letter-spacing: -0.045em;
-  line-height: 1;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
 }
 
 /* Neo-brutalist tactile poster button */

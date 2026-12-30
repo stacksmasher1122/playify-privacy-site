@@ -83,7 +83,7 @@ function PlayifyStackedMark({
       <span className={isHeader ? 'inline-flex items-center' : 'inline-flex items-center gap-2.5'}>
         {!isHeader && <PlayifyMark className="h-8 w-8 shrink-0" />}
         <span
-          className={`font-spotify font-extrabold lowercase leading-none ${
+          className={`font-spotify font-extrabold lowercase ${
             isHeader ? 'text-[1.15rem] sm:text-[1.45rem]' : 'text-2xl'
           }`}
         >
@@ -94,7 +94,7 @@ function PlayifyStackedMark({
 
       <span
         className={`inline-flex items-center pl-0.5 ${
-          isHeader ? 'mt-0.5 gap-1' : 'mt-1 gap-1.5'
+          isHeader ? 'mt-1.5 gap-1.5' : 'mt-2 gap-1.5'
         }`}
       >
         <span
