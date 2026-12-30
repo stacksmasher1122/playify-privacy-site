@@ -66,7 +66,7 @@ export function Core2WebWordmark({ className = 'h-3 w-auto' }: { className?: str
 }
 
 /**
- * Shared stacked brand column: Row 1 has [Playify logo] + playify wordmark,
+ * Shared stacked brand column: Row 1 has playify wordmark (with emblem in footer),
  * Row 2 directly beneath has "by" + Core2Web SVG text wordmark only.
  */
 function PlayifyStackedMark({
@@ -80,19 +80,11 @@ function PlayifyStackedMark({
 
   return (
     <span className={`inline-flex flex-col items-start select-none ${className}`}>
-      <span
-        className={`inline-flex items-center ${
-          isHeader ? 'gap-2 sm:gap-2.5' : 'gap-2.5'
-        }`}
-      >
-        <PlayifyMark
-          className={`shrink-0 ${
-            isHeader ? 'h-6 w-6 sm:h-7 sm:w-7' : 'h-8 w-8'
-          }`}
-        />
+      <span className={isHeader ? 'inline-flex items-center' : 'inline-flex items-center gap-2.5'}>
+        {!isHeader && <PlayifyMark className="h-8 w-8 shrink-0" />}
         <span
           className={`font-spotify font-extrabold lowercase leading-none ${
-            isHeader ? 'text-[1.1rem] sm:text-[1.45rem]' : 'text-2xl'
+            isHeader ? 'text-[1.15rem] sm:text-[1.45rem]' : 'text-2xl'
           }`}
         >
           <span className="text-white">play</span>
@@ -102,18 +94,18 @@ function PlayifyStackedMark({
 
       <span
         className={`inline-flex items-center pl-0.5 ${
-          isHeader ? 'mt-0.5 gap-1 sm:gap-1.5' : 'mt-1 gap-1.5'
+          isHeader ? 'mt-0.5 gap-1' : 'mt-1 gap-1.5'
         }`}
       >
         <span
           className={`font-semibold lowercase leading-none tracking-wide text-zinc-400 ${
-            isHeader ? 'text-[10px] sm:text-[11px]' : 'text-[11px]'
+            isHeader ? 'text-[8.5px] sm:text-[9.5px]' : 'text-[11px]'
           }`}
         >
           by
         </span>
         <Core2WebWordmark
-          className={isHeader ? 'h-2.5 w-auto sm:h-3' : 'h-3 w-auto'}
+          className={isHeader ? 'h-[7px] w-auto sm:h-[8.5px]' : 'h-3 w-auto'}
         />
       </span>
     </span>
