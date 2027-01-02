@@ -2,46 +2,18 @@
 
 import React, { useMemo, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { CheckCircle2 } from 'lucide-react';
+import { CheckCircle2, Smartphone } from 'lucide-react';
 import QRCode from 'qrcode';
-
-const PLAY_STORE_URLS = {
-  player:
-    'https://play.google.com/store/apps/details?id=com.incubators.playifyapp&pcampaignid=web_share',
-  partner:
-    'https://play.google.com/store/apps/details?id=com.incubators.playifyowner&pcampaignid=web_share',
-} as const;
-
-function GooglePlayBadgeIcon() {
-  return (
-    <svg viewBox="0 0 24 24" className="h-7 w-7 shrink-0" aria-hidden="true">
-      <path
-        d="M3.61 1.814L13.793 12 3.61 22.186a1.75 1.75 0 0 1-.61-1.34V3.154c0-.517.224-.998.61-1.34z"
-        fill="#00D2FF"
-      />
-      <path
-        d="M17.207 8.586L13.793 12l3.414 3.414 3.854-2.192c.832-.473.832-1.971 0-2.444l-3.854-2.192z"
-        fill="#FFBE00"
-      />
-      <path
-        d="M17.207 15.414L13.793 12 3.61 22.186c.418.36 1.032.45 1.663.09l11.934-6.862z"
-        fill="#FF3A44"
-      />
-      <path
-        d="M3.61 1.814L13.793 12l3.414-3.414L5.273 1.724c-.63-.36-1.245-.27-1.663.09z"
-        fill="#00E676"
-      />
-    </svg>
-  );
-}
-
-function AppleStoreBadgeIcon() {
-  return (
-    <svg viewBox="0 0 24 24" className="h-7 w-7 shrink-0 fill-current" aria-hidden="true">
-      <path d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.955 4.45z" />
-    </svg>
-  );
-}
+import {
+  BlockReveal,
+  ImageReveal,
+  RollText,
+  SplitLineReveal,
+} from '@/components/motion/MotionPrimitives';
+import { LiveContourField } from '@/components/home/LiveContourField';
+import { ReturnArrowIcon } from '@/components/brand/LandoMarks';
+import { PLAY_STORE_URLS } from '@/data/playifyData';
+import { withBasePath } from '@/lib/paths';
 
 function buildQrSvgPath(url: string) {
   const qr = QRCode.create(url, { errorCorrectionLevel: 'M' });
@@ -66,17 +38,14 @@ function buildQrSvgPath(url: string) {
   return { size, pathData: segments.join('') };
 }
 
-/**
- * Crisp borderless pure-white scannable QR SVG directly on the dark card surface.
- */
-function CrispQrMatrix({ url, label }: { url: string; label: string }) {
+function ScannableQr({ url, label }: { url: string; label: string }) {
   const { size, pathData } = useMemo(() => buildQrSvgPath(url), [url]);
 
   return (
     <svg
       viewBox={`0 0 ${size} ${size}`}
       shapeRendering="crispEdges"
-      className="h-44 w-44 text-white sm:h-48 sm:w-48"
+      className="h-32 w-32 text-[#F4F4ED] sm:h-36 sm:w-36"
       role="img"
       aria-label={`${label} Google Play QR code`}
       data-qr-url={url}
@@ -86,122 +55,211 @@ function CrispQrMatrix({ url, label }: { url: string; label: string }) {
   );
 }
 
-export function StoreDownloadSection({ activeSide }: { activeSide: 'p' | 'o' }) {
+/**
+ * Store / Download spread mirroring landonorris.com "LANDO STORE / WORLD DRIVERS' CHAMPION":
+ * warm cream canvas, asymmetric editorial photo collage, dark olive floating scannable QR card.
+ */
+export function StoreDownloadSection({
+  defaultApp = 'player',
+  tone = 'light',
+}: {
+  defaultApp?: 'player' | 'partner';
+  tone?: 'light' | 'dark';
+}) {
   const prefersReduced = useReducedMotion();
-  const derivedApp: 'player' | 'partner' = activeSide === 'o' ? 'partner' : 'player';
-  const [prevActiveSide, setPrevActiveSide] = useState<'p' | 'o'>(activeSide);
-  const [selectedApp, setSelectedApp] = useState<'player' | 'partner'>(derivedApp);
-  const [storeNotice, setStoreNotice] = useState<string>('');
+  const [selectedApp, setSelectedApp] = useState<'player' | 'partner'>(defaultApp);
+  const [iosNotice, setIosNotice] = useState('');
 
-  if (activeSide !== prevActiveSide) {
-    setPrevActiveSide(activeSide);
-    setSelectedApp(derivedApp);
-    setStoreNotice('');
-  }
-
+  const isDark = tone === 'dark';
   const appLabel = selectedApp === 'player' ? 'Playify App' : 'Playify Partner';
-  const activePlayUrl = PLAY_STORE_URLS[selectedApp];
+  const activeUrl = PLAY_STORE_URLS[selectedApp];
   const appDesc =
     selectedApp === 'player'
-      ? 'Book venues, score live, join squads & earn XP.'
-      : 'Slots, peak pricing, QR gate & helpers.';
+      ? 'Instant turf discovery, live ball-by-ball scoring, squad brackets, and flex stats.'
+      : 'Single-calendar booking sync, dynamic peak rates, QR gate check-in, and staff shifts.';
 
   return (
-    <section className="mt-16 rounded-[30px] border-2 border-[#1DB954]/50 bg-gradient-to-br from-[#0f2918] via-[#0b120d] to-[#000000] p-6 shadow-[0_24px_80px_rgba(29,185,84,0.16)] sm:p-10">
-      <div className="grid items-center gap-8 lg:grid-cols-12">
-        <div className="flex flex-col items-center justify-center text-center lg:col-span-8 lg:items-start lg:text-left">
-          {/* Clean text-only App Selector Pills */}
-          <div className="inline-flex w-fit rounded-2xl border-2 border-white/15 bg-black/70 p-1">
-            <button
-              type="button"
-              onClick={() => {
-                setSelectedApp('player');
-                setStoreNotice('');
-              }}
-              className={`rounded-xl px-4 py-2 text-xs font-bold transition ${
-                selectedApp === 'player'
-                  ? 'bg-[#1DB954] text-black'
-                  : 'text-zinc-300 hover:text-white'
-              }`}
-            >
-              Playify App
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setSelectedApp('partner');
-                setStoreNotice('');
-              }}
-              className={`rounded-xl px-4 py-2 text-xs font-bold transition ${
-                selectedApp === 'partner'
-                  ? 'bg-[#1DB954] text-black'
-                  : 'text-zinc-300 hover:text-white'
-              }`}
-            >
-              Playify Partner
-            </button>
+    <section
+      id="download"
+      data-nav-theme={isDark ? 'light' : 'dark'}
+      className={`relative overflow-hidden py-24 sm:py-32 ${
+        isDark ? 'bg-[#111112] text-[#F4F4ED]' : 'bg-[#F4F4ED] text-[#282C20]'
+      }`}
+    >
+      <LiveContourField mode="ambient" tone={isDark ? 'dark' : 'light'} />
+      <div className="relative z-10 mx-auto grid max-w-[1360px] items-center gap-16 px-5 sm:px-8 lg:grid-cols-12 lg:px-10">
+        {/* Left editorial typography + real store CTAs */}
+        <div className="lg:col-span-5">
+          <div className="inline-flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.18em] opacity-75">
+            <Smartphone className="h-3.5 w-3.5 text-[#1DB954]" />
+            <span>PLAYIFY APPS</span>
           </div>
 
-          <h2 className="mt-5 font-poster text-5xl text-white sm:text-6xl">
-            Aaja <span className="text-[#1DB954]">khelne.</span>
-          </h2>
-          <p className="mt-2.5 max-w-xl text-base text-zinc-300">
-            <span className="font-bold text-white">{appLabel}</span> — {appDesc}
+          <SplitLineReveal>
+            <h2 className="mt-4 font-ln-display text-[3.4rem] font-extrabold leading-[0.86] sm:text-[4.6rem]">
+              AAJA
+            </h2>
+          </SplitLineReveal>
+          <SplitLineReveal delay={0.08}>
+            <span
+              className={`block font-ln-serif text-[3.8rem] font-normal italic lowercase leading-[0.9] sm:text-[5rem] sm:uppercase ${
+                isDark ? 'text-[#5EC97D]' : 'text-[#282C20]'
+              }`}
+            >
+              khelne.
+            </span>
+          </SplitLineReveal>
+
+          {/* Minimal Player / Partner toggle */}
+          <div
+            role="group"
+            aria-label="Choose app to download"
+            className={`mt-7 inline-flex rounded-[8px] border p-1 ${
+              isDark
+                ? 'border-[#F4F4ED]/20 bg-[#1B1E17]'
+                : 'border-[#282C20]/20 bg-[#EFEFE5]'
+            }`}
+          >
+            {(['player', 'partner'] as const).map((key) => {
+              const active = selectedApp === key;
+              return (
+                <button
+                  key={key}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => {
+                    setSelectedApp(key);
+                    setIosNotice('');
+                  }}
+                  className={`cursor-pointer rounded-[6px] px-4 py-2 text-[11px] font-extrabold uppercase tracking-[0.08em] transition-colors ${
+                    active
+                      ? 'bg-[#1DB954] text-[#111112]'
+                      : isDark
+                      ? 'text-[#DDE1D2]/75 hover:text-[#F4F4ED]'
+                      : 'text-[#282C20]/70 hover:text-[#282C20]'
+                  }`}
+                >
+                  <RollText>{key === 'player' ? 'Player App' : 'Partner App'}</RollText>
+                </button>
+              );
+            })}
+          </div>
+
+          <p
+            className={`mt-5 max-w-md text-base leading-relaxed sm:text-[1.05rem] ${
+              isDark ? 'text-[#DDE1D2]/80' : 'text-[#282C20]/80'
+            }`}
+          >
+            <BlockReveal color={isDark ? 'green' : 'dark'} delay={0.12} inline>
+              <strong className={isDark ? 'text-[#F4F4ED]' : 'text-[#282C20]'}>{appLabel}.</strong>{' '}
+              {appDesc}
+            </BlockReveal>
           </p>
 
-          {/* Google Play & App Store Badges centered on mobile, left-aligned on desktop */}
-          <div className="mt-7 flex w-full flex-wrap items-center justify-center gap-4 lg:justify-start">
-            <motion.a
-              href={activePlayUrl}
+          <div className="mt-8 flex flex-wrap items-center gap-3.5">
+            <a
+              href={activeUrl}
               target="_blank"
               rel="noopener noreferrer"
-              whileHover={prefersReduced ? undefined : { y: -2 }}
-              whileTap={prefersReduced ? undefined : { scale: 0.98 }}
-              className="flex min-w-[205px] items-center gap-3.5 rounded-2xl bg-black px-5 py-3 text-left text-white shadow-[4px_4px_0_#1DB954] transition hover:bg-zinc-950"
+              className="ln-btn group h-[52px] bg-[#1DB954] px-6 text-xs text-[#111112] hover:bg-[#17a348]"
             >
-              <GooglePlayBadgeIcon />
-              <span className="leading-tight">
-                <span className="block text-[10px] font-bold uppercase tracking-widest text-zinc-400">
-                  Get it on
-                </span>
-                <span className="block text-lg font-extrabold tracking-tight text-white">
-                  Google Play
-                </span>
+              <span className="ln-btn-roll">
+                <span>GOOGLE PLAY</span>
+                <span aria-hidden="true">GOOGLE PLAY</span>
               </span>
-            </motion.a>
+              <ReturnArrowIcon className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </a>
 
-            <motion.button
+            <button
               type="button"
-              whileHover={prefersReduced ? undefined : { y: -2 }}
-              whileTap={prefersReduced ? undefined : { scale: 0.98 }}
               onClick={() =>
-                setStoreNotice(`${appLabel} is available on the App Store for iPhone & iPad.`)
+                setIosNotice(`${appLabel} is available on the App Store for iPhone & iPad.`)
               }
-              className="flex min-w-[205px] items-center gap-3.5 rounded-2xl border-2 border-black bg-white px-5 py-3 text-left text-black shadow-[4px_4px_0_#1DB954] transition hover:bg-zinc-100"
+              className={`ln-btn group h-[52px] px-6 text-xs ${
+                isDark
+                  ? 'border border-[#F4F4ED]/30 bg-transparent text-[#F4F4ED] hover:border-[#1DB954] hover:text-[#1DB954]'
+                  : 'border border-[#282C20] bg-[#282C20] text-[#F4F4ED] hover:bg-[#111112]'
+              }`}
             >
-              <AppleStoreBadgeIcon />
-              <span className="leading-tight">
-                <span className="block text-[10px] font-bold uppercase tracking-widest text-zinc-600">
-                  Download on the
-                </span>
-                <span className="block text-lg font-extrabold tracking-tight text-black">
-                  App Store
-                </span>
+              <span className="ln-btn-roll">
+                <span>APP STORE</span>
+                <span aria-hidden="true">APP STORE</span>
               </span>
-            </motion.button>
+              <ReturnArrowIcon className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </button>
           </div>
 
-          {storeNotice && (
-            <div className="mt-4 inline-flex w-fit items-center gap-2 rounded-xl border border-[#1DB954]/45 bg-[#1DB954]/15 px-4 py-2 text-xs font-semibold text-[#24F078]">
+          {iosNotice && (
+            <p className="mt-4 inline-flex items-center gap-2 text-xs font-semibold text-[#1DB954]">
               <CheckCircle2 className="h-4 w-4 shrink-0" />
-              <span>{storeNotice}</span>
-            </div>
+              <span>{iosNotice}</span>
+            </p>
           )}
         </div>
 
-        {/* QR Code directly on card background — no grey border or container box */}
-        <div className="flex items-center justify-center lg:col-span-4">
-          <CrispQrMatrix url={activePlayUrl} label={appLabel} />
+        {/* Right asymmetric overlapping photo collage + floating scannable QR card */}
+        <div className="relative min-h-[420px] sm:min-h-[520px] lg:col-span-7">
+          {/* Main editorial photo with block-wipe reveal */}
+          <ImageReveal
+            color={isDark ? 'green' : 'dark'}
+            className="ml-auto aspect-[4/3] w-[86%] bg-[#1E2118] sm:w-[74%]"
+          >
+            <img
+              src={withBasePath(
+                selectedApp === 'player'
+                  ? '/images/squad-celebration.webp'
+                  : '/images/qr-gate.webp'
+              )}
+              alt={
+                selectedApp === 'player'
+                  ? 'Squad celebrating on rooftop turf'
+                  : 'Scanning QR booking pass at venue turnstile'
+              }
+              className="h-full w-full object-cover transition-transform duration-700 hover:scale-[1.03]"
+            />
+          </ImageReveal>
+
+          {/* Overlapping trophy / arena sharp-edge crop bottom-left */}
+          <motion.div
+            initial={prefersReduced ? false : { opacity: 0, y: 36 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.75, delay: 0.12, ease: [0.65, 0.05, 0, 1] }}
+            className="absolute bottom-2 left-0 aspect-[4/3] w-[46%] overflow-hidden bg-[#111112] sm:bottom-0 sm:w-[40%]"
+          >
+            <img
+              src={withBasePath(
+                selectedApp === 'player'
+                  ? '/images/trophy-turf.webp'
+                  : '/images/rooftop-turf.webp'
+              )}
+              alt={
+                selectedApp === 'player'
+                  ? 'Championship trophy on turf'
+                  : 'Aerial rooftop turf arena at night'
+              }
+              className="h-full w-full object-cover"
+            />
+          </motion.div>
+
+          {/* Floating scannable QR card (replaces gold foil card in Lando Store spread) */}
+          <motion.div
+            initial={prefersReduced ? false : { opacity: 0, y: 30, rotate: -2 }}
+            whileInView={{ opacity: 1, y: 0, rotate: -3 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.75, delay: 0.2, ease: [0.65, 0.05, 0, 1] }}
+            className="absolute bottom-0 right-2 flex flex-col items-center gap-3 rounded-[16px] border border-[#1DB954]/50 bg-[#282C20] p-4 text-center text-[#F4F4ED] shadow-[0_28px_60px_rgba(0,0,0,0.38)] sm:right-6 sm:p-5"
+          >
+            <ScannableQr url={activeUrl} label={appLabel} />
+            <div>
+              <span className="block text-[10px] font-extrabold uppercase tracking-[0.18em] text-[#1DB954]">
+                SCAN FOR ANDROID
+              </span>
+              <span className="mt-0.5 block text-xs font-semibold text-[#DDE1D2]/85">
+                {appLabel}
+              </span>
+            </div>
+          </motion.div>
         </div>
       </div>
     </section>

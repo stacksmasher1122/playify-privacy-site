@@ -1,12 +1,12 @@
 import type { Metadata } from 'next';
-import { MatchdayHomeClient } from '@/components/home/MatchdayHomeClient';
+import { HomeClient } from '@/components/home/HomeClient';
 
 export const metadata: Metadata = {
-  title: 'Playify by Core2Web',
+  title: 'Playify',
   description:
-    'Venue book karo, squad bulao, khel shuru. Showcase of Playify for players and Playify Partner for venue owners.',
+    'Book turfs instantly, score every ball live, rally your squad, and run venues effortlessly with Playify and Playify Partner.',
 };
 
 export default function HomePage() {
-  return <MatchdayHomeClient />;
+  return <HomeClient />;
 }

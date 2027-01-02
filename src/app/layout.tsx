@@ -4,61 +4,46 @@ import './globals.css';
 import { withBasePath } from '@/lib/paths';
 import {
   MotionProvider,
-  ParallaxPitchBackdrop,
+  PageTransitionCurtain,
+  ScrollProgressRail,
 } from '@/components/motion/MotionPrimitives';
+import { SiteHeader } from '@/components/layout/SiteHeader';
 import { SiteFooter } from '@/components/layout/SiteFooter';
 
-const spaceGrotesk = localFont({
+const monaSans = localFont({
   src: [
-    {
-      path: '../../node_modules/@fontsource/space-grotesk/files/space-grotesk-latin-400-normal.woff2',
-      weight: '400',
-      style: 'normal',
-    },
-    {
-      path: '../../node_modules/@fontsource/space-grotesk/files/space-grotesk-latin-500-normal.woff2',
-      weight: '500',
-      style: 'normal',
-    },
-    {
-      path: '../../node_modules/@fontsource/space-grotesk/files/space-grotesk-latin-600-normal.woff2',
-      weight: '600',
-      style: 'normal',
-    },
-    {
-      path: '../../node_modules/@fontsource/space-grotesk/files/space-grotesk-latin-700-normal.woff2',
-      weight: '700',
-      style: 'normal',
-    },
+    { path: '../fonts/mona-sans-latin-400-normal.woff2', weight: '400', style: 'normal' },
+    { path: '../fonts/mona-sans-latin-500-normal.woff2', weight: '500', style: 'normal' },
+    { path: '../fonts/mona-sans-latin-600-normal.woff2', weight: '600', style: 'normal' },
+    { path: '../fonts/mona-sans-latin-700-normal.woff2', weight: '700', style: 'normal' },
+    { path: '../fonts/mona-sans-latin-800-normal.woff2', weight: '800', style: 'normal' },
+    { path: '../fonts/mona-sans-latin-900-normal.woff2', weight: '900', style: 'normal' },
   ],
-  variable: '--font-space-grotesk',
+  variable: '--font-mona',
   display: 'swap',
 });
 
-const anton = localFont({
+const instrumentSerif = localFont({
   src: [
     {
-      path: '../../node_modules/@fontsource/anton/files/anton-latin-400-normal.woff2',
+      path: '../fonts/instrument-serif-latin-400-normal.woff2',
       weight: '400',
       style: 'normal',
     },
+    {
+      path: '../fonts/instrument-serif-latin-400-italic.woff2',
+      weight: '400',
+      style: 'italic',
+    },
   ],
-  variable: '--font-anton',
+  variable: '--font-editorial',
   display: 'swap',
 });
 
 const poppins = localFont({
   src: [
-    {
-      path: '../../node_modules/@fontsource/poppins/files/poppins-latin-700-normal.woff2',
-      weight: '700',
-      style: 'normal',
-    },
-    {
-      path: '../../node_modules/@fontsource/poppins/files/poppins-latin-800-normal.woff2',
-      weight: '800',
-      style: 'normal',
-    },
+    { path: '../fonts/poppins-latin-700-normal.woff2', weight: '700', style: 'normal' },
+    { path: '../fonts/poppins-latin-800-normal.woff2', weight: '800', style: 'normal' },
   ],
   variable: '--font-poppins',
   display: 'swap',
@@ -66,9 +51,9 @@ const poppins = localFont({
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://playify.in'),
-  title: 'Playify by Core2Web',
+  title: 'Playify',
   description:
-    'Venue book karo, squad bulao, khel shuru. Static showcase of Playify for players and Playify Partner for venue owners.',
+    'Book turfs instantly, score every ball live, rally your squad, and run venues effortlessly with Playify and Playify Partner.',
   icons: {
     icon: withBasePath('/playify-logo.png'),
   },
@@ -82,12 +67,16 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${spaceGrotesk.variable} ${anton.variable} ${poppins.variable}`}
+      className={`${monaSans.variable} ${instrumentSerif.variable} ${poppins.variable}`}
     >
-      <body className="min-h-screen bg-black text-white antialiased selection:bg-[#1DB954] selection:text-black">
+      <body className="min-h-screen bg-[#F4F4ED] text-[#282C20] antialiased">
         <MotionProvider>
-          <ParallaxPitchBackdrop />
-          <main id="main-content" className="overflow-x-clip">{children}</main>
+          <PageTransitionCurtain />
+          <SiteHeader />
+          <ScrollProgressRail />
+          <main id="main-content" className="overflow-x-clip">
+            {children}
+          </main>
           <SiteFooter />
         </MotionProvider>
       </body>

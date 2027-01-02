@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
 import { PlayifyOnlyMark } from '@/components/brand/PlayifyLogo';
+import { RollText } from '@/components/motion/MotionPrimitives';
 
 export const metadata: Metadata = {
   title: 'Privacy Policy | Playify',
@@ -11,20 +12,20 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <div className="py-12 sm:py-16">
-      <div className="mx-auto max-w-3xl px-4 sm:px-6">
+    <div data-nav-theme="light" className="min-h-screen bg-[#111112] px-5 pb-20 pt-32 text-[#F4F4ED] sm:px-8">
+      <div className="mx-auto max-w-3xl">
         <Link
           href="/"
           prefetch={false}
-          className="inline-flex items-center gap-1.5 text-xs font-bold text-[#1DB954] hover:underline"
+          className="inline-flex items-center gap-1.5 text-xs font-bold text-[#1DB954]"
         >
-          <ArrowLeft className="h-3.5 w-3.5" /> Back
+          <ArrowLeft className="h-3.5 w-3.5" /> <RollText>Back</RollText>
         </Link>
 
         <div className="mt-6">
           <PlayifyOnlyMark />
         </div>
-        <h1 className="mt-5 font-poster text-4xl text-white sm:text-5xl">Privacy Policy</h1>
+        <h1 className="mt-5 font-ln-display text-4xl font-extrabold text-[#F4F4ED] sm:text-5xl">Privacy Policy</h1>
         <p className="mt-2 text-xs font-semibold text-zinc-400">Last Updated: 30/11/2026</p>
 
         <article className="mt-8 space-y-6 rounded-3xl border border-white/10 bg-[#121212] p-6 text-sm leading-relaxed text-zinc-300 sm:p-8">

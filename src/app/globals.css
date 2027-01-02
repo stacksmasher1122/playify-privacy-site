@@ -1,137 +1,297 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-sans: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-anton), Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+  --font-sans: var(--font-mona), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-mona), ui-sans-serif, system-ui, sans-serif;
+  --font-serif-display: var(--font-editorial), Georgia, "Times New Roman", serif;
   --font-spotify: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
 
-  --color-pitch: #000000;
-  --color-pitch-surface: #121212;
-  --color-pitch-card: #181818;
-  --color-electric: #1db954;
-  --color-electric-bright: #11d464;
+  /* Exact landonorris.com light/dark foundation + Playify electric green hybrid */
+  --color-ln-cream: #f4f4ed;
+  --color-ln-cream-2: #efefe5;
+  --color-ln-sage-light: #ebeee0;
+  --color-ln-sage-1: #dde1d2;
+  --color-ln-sage-2: #b4b8a5;
+  --color-ln-grey: #c8cbbd;
+  --color-ln-olive: #282c20;
+  --color-ln-olive-tint: #3b3c38;
+  --color-ln-olive-muted: #535450;
+  --color-ln-black: #111112;
+  --color-playify: #1db954;
+  --color-playify-soft: #5ec97d;
+  --color-playify-deep: #158f40;
 }
 
 :root {
-  color-scheme: dark;
-  --g: #1db954;
-  --g-neon: #11d464;
-  --k: #000000;
-  --w: #ffffff;
+  color-scheme: light dark;
+  --ln-cream: #f4f4ed;
+  --ln-cream-2: #efefe5;
+  --ln-sage-light: #ebeee0;
+  --ln-sage-1: #dde1d2;
+  --ln-sage-2: #b4b8a5;
+  --ln-grey: #c8cbbd;
+  --ln-olive: #282c20;
+  --ln-olive-tint: #3b3c38;
+  --ln-olive-muted: #535450;
+  --ln-black: #111112;
+  --playify: #1db954;
+  --playify-soft: #5ec97d;
+  --ease-ln: cubic-bezier(0.65, 0.05, 0, 1);
+  --dur-ln: 0.75s;
 }
 
 html {
   scroll-behavior: smooth;
-  background-color: #000000;
-  color: #ffffff;
+  background-color: var(--ln-cream);
+  color: var(--ln-olive);
   overflow-x: clip;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
 
 body {
-  background-color: #000000;
-  color: #ffffff;
-  font-family: var(--font-sans);
+  background-color: var(--ln-cream);
+  color: var(--ln-olive);
+  font-family: var(--font-mona), ui-sans-serif, system-ui, sans-serif;
   overflow-x: clip;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Signature matchday-poster display typography */
-.font-poster {
-  font-family: var(--font-display);
-  font-weight: 400;
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+::selection {
+  background-color: #1db954;
+  color: #111112;
+}
+
+/* Signature Mona Sans condensed-feel display & Instrument Serif pairing */
+.font-ln-display {
+  font-family: var(--font-mona), ui-sans-serif, system-ui, sans-serif;
   text-transform: uppercase;
-  line-height: 0.98;
-  letter-spacing: 0.01em;
+  line-height: 0.89;
+  letter-spacing: -0.032em;
 }
 
-/* Spotify-style geometric circular lowercase wordmark */
-.font-spotify {
-  font-family: var(--font-spotify);
+.font-ln-serif {
+  font-family: var(--font-editorial), Georgia, "Times New Roman", serif;
+  line-height: 0.88;
   letter-spacing: -0.02em;
-  line-height: 1.15;
 }
 
-/* Neo-brutalist tactile poster button */
-.poster-btn {
-  border: 3px solid #000000;
-  box-shadow: 4px 4px 0 #000000;
-  transition: transform 140ms ease, box-shadow 140ms ease, background-color 140ms ease, color 140ms ease;
+.font-spotify {
+  font-family: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
 }
 
-.poster-btn:hover {
-  transform: translate(-1px, -1px);
-  box-shadow: 5px 5px 0 #000000;
+/* Vertical text-roll hover button (mirrors landonorris.com .btn-w) */
+.ln-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  border-radius: 8px;
+  font-family: var(--font-mona), sans-serif;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  transition:
+    background-color 0.35s var(--ease-ln),
+    color 0.35s var(--ease-ln),
+    border-color 0.35s var(--ease-ln),
+    transform 0.35s var(--ease-ln);
+  cursor: pointer;
 }
 
-.poster-btn:active {
-  transform: translate(4px, 4px);
-  box-shadow: none;
+/* Universal vertical text-roll hover animation for every clickable text & button */
+.ln-text-roll {
+  position: relative;
+  display: inline-grid;
+  overflow: hidden;
+  line-height: 1.12;
+  vertical-align: middle;
 }
 
-.poster-btn-light {
-  border: 3px solid #1db954;
-  box-shadow: 4px 4px 0 #1db954;
-  transition: transform 140ms ease, box-shadow 140ms ease;
+.ln-text-roll > span {
+  grid-area: 1 / 1;
+  display: inline-block;
+  transition: transform 0.44s var(--ease-ln);
 }
 
-.poster-btn-light:active {
-  transform: translate(4px, 4px);
-  box-shadow: none;
+.ln-text-roll > span:last-child {
+  transform: translateY(108%);
 }
 
-/* Sports ticker marquee */
-@keyframes playify-ticker {
+a:hover .ln-text-roll > span:first-child,
+a:focus-visible .ln-text-roll > span:first-child,
+button:hover .ln-text-roll > span:first-child,
+button:focus-visible .ln-text-roll > span:first-child,
+.group:hover .ln-text-roll > span:first-child,
+.ln-btn:hover .ln-text-roll > span:first-child,
+.ln-btn:focus-visible .ln-text-roll > span:first-child {
+  transform: translateY(-108%);
+}
+
+a:hover .ln-text-roll > span:last-child,
+a:focus-visible .ln-text-roll > span:last-child,
+button:hover .ln-text-roll > span:last-child,
+button:focus-visible .ln-text-roll > span:last-child,
+.group:hover .ln-text-roll > span:last-child,
+.ln-btn:hover .ln-text-roll > span:last-child,
+.ln-btn:focus-visible .ln-text-roll > span:last-child {
+  transform: translateY(0%);
+}
+
+/* Keep .ln-btn-roll compatible as alias */
+.ln-btn-roll {
+  position: relative;
+  display: inline-grid;
+  overflow: hidden;
+  line-height: 1.12;
+  vertical-align: middle;
+}
+
+.ln-btn-roll > span {
+  grid-area: 1 / 1;
+  display: inline-block;
+  transition: transform 0.44s var(--ease-ln);
+}
+
+.ln-btn-roll > span:last-child {
+  transform: translateY(108%);
+}
+
+.ln-btn:hover .ln-btn-roll > span:first-child,
+.ln-btn:focus-visible .ln-btn-roll > span:first-child {
+  transform: translateY(-108%);
+}
+
+.ln-btn:hover .ln-btn-roll > span:last-child,
+.ln-btn:focus-visible .ln-btn-roll > span:last-child {
+  transform: translateY(0%);
+}
+
+.ln-btn:active {
+  transform: scale(0.97);
+}
+
+/* Continuous CSS marquees (mirrors landonorris.com translateXLeft / translateXRight) */
+@keyframes ln-marquee-left {
   0% {
-    transform: translate3d(0, 0, 0);
+    transform: translate3d(0%, 0, 0);
   }
   100% {
     transform: translate3d(-50%, 0, 0);
   }
 }
 
-.animate-ticker {
-  display: inline-flex;
-  white-space: nowrap;
-  will-change: transform;
-  animation: playify-ticker 16s linear infinite;
+@keyframes ln-marquee-right {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0%, 0, 0);
+  }
 }
 
-.animate-ticker:hover {
+.ln-marquee-left {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: ln-marquee-left 32s linear infinite;
+}
+
+.ln-marquee-right {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: ln-marquee-right 34s linear infinite;
+}
+
+.ln-marquee-fast {
+  animation-duration: 24s;
+}
+
+.ln-marquee-hover-pause:hover .ln-marquee-left,
+.ln-marquee-hover-pause:hover .ln-marquee-right {
   animation-play-state: paused;
 }
 
-/* Skeleton shimmer */
-@keyframes skeleton-shimmer {
-  0% {
-    transform: translate3d(-100%, 0, 0);
+/* Footer radial electric green bloom (mirrors .footer-bg-gradient) */
+.ln-footer-bloom-light {
+  background:
+    radial-gradient(circle at 50% -120%, rgba(29, 185, 84, 0) 56%, rgba(29, 185, 84, 0.92) 79%, #1db954 90%),
+    #f4f4ed;
+}
+
+.ln-footer-bloom-dark {
+  background:
+    radial-gradient(circle at 50% -120%, rgba(29, 185, 84, 0) 56%, rgba(29, 185, 84, 0.92) 79%, #1db954 90%),
+    #111112;
+}
+
+/* Subtle organic ambient hero drift */
+@keyframes ln-float-slow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
   }
-  100% {
-    transform: translate3d(100%, 0, 0);
+  50% {
+    transform: translate3d(0, -10px, 0) rotate(1.5deg);
   }
 }
 
-.skeleton-shimmer {
-  position: relative;
-  overflow: hidden;
-  background-color: rgba(255, 255, 255, 0.08);
+.animate-float-slow {
+  animation: ln-float-slow 7s ease-in-out infinite;
 }
 
-.skeleton-shimmer::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  transform: translate3d(-100%, 0, 0);
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(29, 185, 84, 0.16) 45%,
-    rgba(255, 255, 255, 0.16) 50%,
-    rgba(29, 185, 84, 0.16) 55%,
-    transparent 100%
+/* Mask utilities for sharp chamfered Hall of Play cards */
+.chamfer-card-clip {
+  clip-path: polygon(
+    18px 0%,
+    calc(100% - 18px) 0%,
+    100% 18px,
+    100% calc(100% - 54px),
+    calc(100% - 54px) calc(100% - 54px),
+    calc(100% - 76px) 100%,
+    18px 100%,
+    0% calc(100% - 18px),
+    0% 18px
   );
-  animation: skeleton-shimmer 1.4s ease-in-out infinite;
-  will-change: transform;
+}
+
+/* Symmetric corner-cut chamfer for compact horizontal cards (prevents clipping right-aligned text) */
+.chamfer-pill-clip {
+  clip-path: polygon(
+    14px 0%,
+    calc(100% - 14px) 0%,
+    100% 14px,
+    100% calc(100% - 14px),
+    calc(100% - 14px) 100%,
+    14px 100%,
+    0% calc(100% - 14px),
+    0% 14px
+  );
+}
+
+/* Edge-fade for wide marquee rails */
+.marquee-fade-edges {
+  mask-image: linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%);
+}
+
+/* Accessible focus ring */
+:focus-visible {
+  outline: 2px solid #1db954;
+  outline-offset: 3px;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -139,13 +299,9 @@ body {
     scroll-behavior: auto;
   }
 
-  .animate-ticker {
+  .ln-marquee-left,
+  .ln-marquee-right,
+  .animate-float-slow {
     animation: none !important;
-  }
-
-  .skeleton-shimmer::after {
-    animation: none !important;
-    opacity: 0.45;
-    transform: none;
   }
 }
